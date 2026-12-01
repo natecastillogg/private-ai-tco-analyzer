@@ -1,0 +1,16 @@
+services:
+  platform-tco:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: platform-tco-analyzer:latest
+    container_name: platform-tco
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    # kaleido's Chromium renderer requires the seccomp profile relaxation
+    # that --cap-add SYS_ADMIN provides; use the safer seccomp override instead.
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PYTHONUNBUFFERED=1
